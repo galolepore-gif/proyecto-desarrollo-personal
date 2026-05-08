@@ -1,0 +1,516 @@
+/* ===== VARIABLES Y RESET ===== */
+:root {
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --accent: #f43f5e;
+    --card-bg: #ffffff;
+    --shadow: 0 10px 30px rgba(0,0,0,0.05);
+    --radius: 20px;
+    --gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.8; /* Aumentado para que las líneas respiren más */
+}
+
+/* 🔥 ESTO ES CLAVE PARA QUE LOS TEXTOS NO SE PEGUEN 🔥 */
+p {
+    margin-bottom: 1.5rem;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== NAVEGACIÓN ===== */
+header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    width: 90%;
+    max-width: 700px;
+}
+
+nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 12px 30px;
+    border-radius: 100px;
+    box-shadow: var(--shadow);
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 100vh;
+    background: var(--gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 4.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.btn-main {
+    background: white;
+    color: var(--primary);
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.btn-main:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* ===== ESTRUCTURA SECCIONES ===== */
+section {
+    padding: 120px 0;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 60px;
+    text-align: center;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text; /* Añade esta línea para quitar el aviso */
+    -webkit-text-fill-color: transparent;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 60px; /* Más espacio dentro de la tarjeta blanca */
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* ===== DISEÑOS ESPECÍFICOS (GRIDS) ===== */
+
+/* Intro */
+.intro-layout {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 60px; /* MUCHO MÁS ESPACIO entre imagen y texto */
+    align-items: start;
+}
+
+.img-frame {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #f1f5f9;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #cbd5e1;
+}
+
+.caption {
+    margin-top: 15px;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Presentación */
+.presentation-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 60px; /* MUCHO MÁS ESPACIO entre foto y texto */
+    align-items: center;
+}
+
+.avatar-circle {
+    width: 180px;
+    height: 180px;
+    background: var(--gradient);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    color: white;
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    margin: 0 auto;
+}
+
+/* 3.1 Caminos */
+.paths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px; /* MÁS ESPACIO entre tarjetas */
+    margin: 40px 0;
+}
+
+.path-item {
+    background: #f8fafc;
+    padding: 35px; /* Más aire interno */
+    border-radius: 15px;
+    border-top: 4px solid var(--primary);
+    transition: 0.3s;
+}
+
+.path-item:hover {
+    transform: translateY(-5px);
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.path-header {
+    font-weight: 800;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.path-requires {
+    margin: 25px 0;
+    font-size: 0.95rem;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+}
+
+.path-requires ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.path-requires li {
+    margin-bottom: 8px;
+}
+
+/* 3.3 Zonas */
+.zones-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; /* MÁS ESPACIO entre tarjetas de zonas */
+    margin: 40px 0;
+}
+
+.zone-box {
+    padding: 35px;
+    border-radius: 15px;
+    color: white;
+}
+
+.confort { background: #10b981; }
+.miedo { background: #f43f5e; }
+.aprendizaje { background: #6366f1; }
+
+.zone-box h4 { 
+    margin-bottom: 20px; 
+    font-weight: 800; 
+    font-size: 1.2rem;
+}
+.zone-box ul { 
+    list-style: none; 
+    font-size: 0.95rem; 
+}
+.zone-box li {
+    margin-bottom: 12px;
+}
+
+/* 4.2 DAFO */
+.dafo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px; /* MÁS ESPACIO entre los bloques del dafo */
+    margin: 40px 0;
+}
+
+.dafo-item {
+    padding: 25px;
+    border-radius: 12px;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.f { background: #ecfdf5; border-left: 5px solid #10b981; }
+.d { background: #fef2f2; border-left: 5px solid #ef4444; }
+.o { background: #eff6ff; border-left: 5px solid #3b82f6; }
+.a { background: #fffbeb; border-left: 5px solid #f59e0b; }
+
+.reflection-box {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+}
+
+/* Elementos comunes */
+.subsection-title {
+    margin: 60px 0 30px; /* MÁS ESPACIO arriba y abajo de los subtítulos */
+    font-size: 1.6rem;
+    color: var(--text);
+    border-left: 4px solid var(--accent);
+    padding-left: 15px;
+}
+
+h4 {
+    margin: 30px 0 15px;
+    font-size: 1.2rem;
+}
+
+.check-list {
+    list-style: none;
+}
+
+.check-list li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.spaced-list li {
+    margin-bottom: 20px; /* Más espacio en las listas sueltas */
+}
+
+.check-list i {
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.separator {
+    margin: 70px 0; /* MÁS ESPACIO en las líneas separadoras */
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+.placeholder-graphic {
+    height: 180px;
+    background: #f1f5f9;
+    border: 2px dashed #cbd5e1;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 40px 0;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+.placeholder-graphic i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.btn-outline {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    margin: 25px 0 40px;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 60px;
+    background: #1e293b;
+    color: white;
+    opacity: 0.9;
+}
+
+/* ===== ANIMACIONES ===== */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease-out;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .intro-layout, .presentation-layout, .dafo-grid, .zones-grid {
+        grid-template-columns: 1fr;
+        gap: 30px; /* Reducimos el gap en móvil para que no sea excesivo */
+    }
+    
+    .hero h1 { font-size: 2.5rem; }
+    .card { padding: 30px; }
+    
+    nav ul { font-size: 0.7rem; }
+}
+
+.img-fit {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+
+.zones-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.test-image img {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: 30px auto;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.goal-item {
+    background: #f8fafc;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+    border-left: 4px solid var(--primary);
+}
+
+.goal-item:hover {
+    transform: translateY(-5px);
+    background: white;
+}
+
+.goal-item h4 {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: var(--text);
+}
+
+.goal-item p {
+    margin: 0;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* === MEJORA DEL NAVEGADOR CON 7 ITEMS === */
+nav ul {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.82rem;           /* Más pequeño para que entre mejor */
+    padding: 10px 12px;
+    border-radius: 50px;
+    transition: all 0.3s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+nav a:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+nav a i {
+    font-size: 1.05rem;
+}
+
+/* Si sigue apretado en pantallas más pequeñas */
+@media (max-width: 1100px) {
+    nav ul {
+        gap: 4px;
+    }
+    nav a {
+        font-size: 0.78rem;
+        padding: 9px 10px;
+    }
+}
